@@ -14,11 +14,16 @@
  */
 import { readFileSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export const BASE = 'https://server.smartlead.ai/api/v1';
 
-// ---- repo root + API key (.env searched upward from cwd) ----
-export function findUp(filename, start = process.cwd()) {
+// this file's own directory, so the repo root is found no matter what the
+// current working directory is (important when used as a Claude skill)
+const HERE = dirname(fileURLToPath(import.meta.url));
+
+// ---- repo root + API key (.env searched upward from the code, then from cwd) ----
+export function findUp(filename, start = HERE) {
   let dir = start;
   for (let i = 0; i < 10; i++) {
     if (existsSync(join(dir, filename))) return dir;
@@ -29,8 +34,8 @@ export function findUp(filename, start = process.cwd()) {
   return null;
 }
 export const ROOT = (() => {
-  const r = findUp('.env');
-  if (!r) { console.error('ERROR: could not find .env walking up from cwd. Copy .env.example to .env and set SMARTLEAD_API_KEY.'); process.exit(1); }
+  const r = findUp('.env') || findUp('.env', process.cwd());
+  if (!r) { console.error('ERROR: could not find .env. Copy .env.example to .env (in the repo root) and set SMARTLEAD_API_KEY.'); process.exit(1); }
   return r;
 })();
 export const API_KEY = (() => {

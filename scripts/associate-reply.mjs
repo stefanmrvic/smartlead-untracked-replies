@@ -10,8 +10,10 @@
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-function findUp(file, start = process.cwd()) {
+const HERE = dirname(fileURLToPath(import.meta.url));
+function findUp(file, start = HERE) {
   let dir = start;
   for (let i = 0; i < 12; i++) {
     if (existsSync(join(dir, file))) return dir;
@@ -21,8 +23,8 @@ function findUp(file, start = process.cwd()) {
   }
   return null;
 }
-const root = findUp('.env');
-if (!root) { console.error('Could not find .env walking up from cwd.'); process.exit(1); }
+const root = findUp('.env') || findUp('.env', process.cwd());
+if (!root) { console.error('Could not find .env (copy .env.example to .env in the repo root).'); process.exit(1); }
 const key = (() => {
   for (const l of readFileSync(join(root, '.env'), 'utf8').split(/\r?\n/)) {
     const m = l.match(/^SMARTLEAD_API_KEY=(.*)$/);

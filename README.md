@@ -131,6 +131,33 @@ attached to a lead that has already **sent** an email. The flow:
 
 ---
 
+## Use it as a Claude Code skill
+
+This repo doubles as a [Claude Code](https://claude.com/claude-code) skill — it
+ships a `SKILL.md`, so Claude can drive the whole flow (scan → judge each reply →
+assign recovered untracked replies) for you in plain language.
+
+Install it as a personal skill:
+
+```bash
+git clone git@github.com:stefanmrvic/smartlead-untracked-replies.git \
+  ~/.claude/skills/smartlead-untracked-replies
+
+cd ~/.claude/skills/smartlead-untracked-replies
+cp .env.example .env            # paste your Smartlead API key
+cp config.example.json config.json   # set your client ids (+ work_email)
+```
+
+(Or drop the same folder under a project's `.claude/skills/` to scope it to one
+repo.) The scripts find `.env`/`config.json` next to the code, so it works from
+any directory.
+
+Then just ask Claude things like **"scan my untracked Smartlead replies"**,
+**"who replied that I missed?"**, or **"assign this reply so I can answer it."**
+Claude reads `SKILL.md`, runs the scans, judges each candidate, and hands back a
+per-client report with Master Inbox links. The scans are read-only and spend no
+credits.
+
 ## How it works
 
 | Script | What it does |
