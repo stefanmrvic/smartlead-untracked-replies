@@ -1,0 +1,11 @@
+{
+  "work_email": "PUT_YOUR_WORK_EMAIL_HERE",
+  "clients": [
+    { "id": 123456, "label": "Example Client A" },
+    { "id": 234567, "label": "Example Client B" }
+  ],
+  "_notes": {
+    "work_email": "Copy this file to config.json and set work_email to the address where you want the test email to land. To answer an UNTRACKED reply you must attach it to a lead that has already SENT an email; the test lead we create sends one short email to this address so recovered replies can thread back to the real prospect. Your work email lives here only, never hardcoded in the scripts.",
+    "clients": "The Smartlead client_ids to scope the scans to. Find them in your Smartlead client list (or GET /client/). Leave the array EMPTY to scan every client on the account."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "smartlead-untracked-replies",
+  "version": "1.0.0",
+  "description": "Recover genuine replies that slip past Smartlead reporting (untracked + mis-categorised), then make each one answerable from the Master Inbox. Pure public Smartlead API: no IMAP, no mailbox passwords, no browser.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "map": "node scripts/build-account-map.mjs",
+    "scan:untracked": "node scripts/scan-untracked.mjs",
+    "scan:missed": "node scripts/scan-missed.mjs"
+  },
+  "license": "MIT"
+}

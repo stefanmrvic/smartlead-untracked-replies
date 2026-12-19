@@ -1,0 +1,17 @@
+# secrets & per-user config — NEVER commit these
+.env
+config.json
+
+# generated data (map cache, dedup ledgers, candidate dumps)
+data/*
+!data/.gitkeep
+
+# node
+node_modules/
+npm-debug.log*
+
+# os / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
