@@ -59,7 +59,7 @@ node scripts/scan-untracked.mjs --days 45 # untracked feed
 node scripts/scan-missed.mjs --days 30    # mis-categorised feed
 ```
 
-The scripts are deterministic and **free** (read-only API — no credits). They drop
+The scripts are deterministic and **free** (read-only API, no credits). They drop
 obvious system mail (bounces, OOO, auto-replies) and write survivors to
 `data/candidates-untracked.json` and `data/candidates-missed.json`. A per-run
 ledger means nothing is ever reported twice.
@@ -68,12 +68,12 @@ ledger means nothing is ever reported twice.
 
 For each candidate read the reply body and label it:
 
-- **positive** — genuine interest: wants a call, asks pricing, "yes send me more".
-- **neutral** — soft/future ("not right now, try next quarter"), a referral,
+- **positive**: genuine interest, e.g. wants a call, asks pricing, "yes send me more".
+- **neutral**: soft/future ("not right now, try next quarter"), a referral,
   "keep me in mind", a plain gatekeeper forward with no interest shown.
-- **untracked** — a genuine reply from the untracked feed (real prospect, often a
+- **untracked**: a genuine reply from the untracked feed (real prospect, often a
   forwarded colleague, asking to learn more or book a call).
-- **junk** — drop it. Auto-replies, OOO, left-company redirects, inbound sales
+- **junk**: drop it. Auto-replies, OOO, left-company redirects, inbound sales
   pitches, newsletters, phishing. Be strict: these are the bulk.
 
 ## Build the report, grouped by client
@@ -99,7 +99,7 @@ already **sent** an email.
    `campaign_lead_map_id`.
 2. If none exists, create a throwaway test lead plus-addressed to `work_email`
    (e.g. `recover+1@yourcompany.com`) in an ACTIVE holding campaign so it sends one
-   email — that gives the lead a sent email. (This is the one test email the user
+   email. That gives the lead a sent email. (This is the one test email the user
    should expect.)
 3. Associate:
 
@@ -113,7 +113,7 @@ already **sent** an email.
 
 Caveats to say plainly:
 - The campaign holding the association must stay ACTIVE or the thread won't open.
-- Associating to a lead with no sent email fails with "No sent email" — that's why
+- Associating to a lead with no sent email fails with "No sent email". That's why
   the test-lead step exists.
 - Only associate genuine replies. Never attach junk.
 

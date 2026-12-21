@@ -56,6 +56,6 @@ if (json && (json.sucess === true || json.success === true)) {
   console.log(`\nReply in Master Inbox: https://app.smartlead.ai/app/master-inbox?action=INBOX&leadMap=${leadMapId}`);
   console.log('Note: the campaign holding this lead must be ACTIVE for the thread to open.');
 } else {
-  console.error('\nAssociation did not succeed. If the message is "No sent email", the lead has never sent — create the test lead first (see the README).');
+  console.error('\nAssociation did not succeed. If the message is "No sent email", the lead has never sent, so create the test lead first (see the README).');
   process.exit(2);
 }

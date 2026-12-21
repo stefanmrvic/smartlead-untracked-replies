@@ -1,8 +1,8 @@
 /**
- * PART 1 — mis-categorised tracked replies.
+ * PART 1: mis-categorised tracked replies.
  *
  * Every reply Smartlead ties to a lead gets an auto-category. Genuine positives
- * sometimes land in a NON-positive bucket — e.g. a prospect who offered a call
+ * sometimes land in a NON-positive bucket, e.g. a prospect who offered a call
  * filed as "Not Interested". This re-reads replies that are NOT already positive,
  * in the buckets where hidden positives actually turn up, and emits them for the
  * model to judge. Pure public API: no credentials.
@@ -130,7 +130,7 @@ writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2));
 
 const byClient = {};
 for (const c of candidates) byClient[c.client_slug] = (byClient[c.client_slug] || 0) + 1;
-console.log(`MISCATEGORIZED scan — last ${DAYS}d, re-judging categories [${[...REJUDGE].map((x) => x || '(blank)').join(', ')}]`);
+console.log(`MISCATEGORIZED scan: last ${DAYS}d, re-judging categories [${[...REJUDGE].map((x) => x || '(blank)').join(', ')}]`);
 console.log(`  replied rows scanned=${totalReplied}  in-bucket=${inBucket}  already-seen=${seen}  no-text=${noText}  noise=${noise}  NEW CANDIDATES=${candidates.length}`);
 for (const [slug, c] of Object.entries(CLIENTS)) console.log(`    ${c.label}: ${byClient[slug] || 0}`);
 console.log(`Candidates written to: ${OUT_FILE}`);

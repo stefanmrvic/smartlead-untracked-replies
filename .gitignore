@@ -1,4 +1,4 @@
-# secrets & per-user config — NEVER commit these
+# secrets & per-user config: NEVER commit these
 .env
 config.json
 

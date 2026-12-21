@@ -1,5 +1,5 @@
 /**
- * PART 2 — untracked replies (Smartlead's "Untracked" feed).
+ * PART 2: untracked replies (Smartlead's "Untracked" feed).
  *
  * GET /master-inbox/untracked-replies returns every reply that hit the inboxes
  * but was NEVER tied to a campaign lead: prospects replying from a different
@@ -112,7 +112,7 @@ writeFileSync(LEDGER_FILE, JSON.stringify(ledger, null, 2));
 // ---- report ----
 const byClient = {};
 for (const c of candidates) for (const s of c.client_slugs) byClient[s] = (byClient[s] || 0) + 1;
-console.log(`UNTRACKED scan — last ${DAYS}d (paged ${pages}, ${inWindow.length} in window, ${totalCount} untracked all-time)`);
+console.log(`UNTRACKED scan: last ${DAYS}d (paged ${pages}, ${inWindow.length} in window, ${totalCount} untracked all-time)`);
 console.log(`  configured clients: scopedOut(other clients)=${scopedOut}  already-seen=${seen}  noise-dropped=${noise}  NEW CANDIDATES=${candidates.length}`);
 for (const [slug, c] of Object.entries(CLIENTS)) {
   console.log(`    ${c.label}: ${byClient[slug] || 0} candidates  (noise ${perClientNoise[slug] || 0})`);

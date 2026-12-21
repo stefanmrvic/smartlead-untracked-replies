@@ -4,8 +4,8 @@
  * Two feeds, both on the public Smartlead API (api_key in .env):
  *  - PART 1 (scan-missed.mjs): tracked replies Smartlead tied to a lead but
  *    categorised NON-positive (e.g. "Not Interested", blank) that are actually
- *    genuine — the mis-categorisation catch.
- *  - PART 2 (scan-untracked.mjs): GET /master-inbox/untracked-replies — replies
+ *    genuine (the mis-categorisation catch).
+ *  - PART 2 (scan-untracked.mjs): GET /master-inbox/untracked-replies, i.e. replies
  *    that hit the inboxes but were never tied to any lead (prospect replied from
  *    a different address, inbound pitches, marketing). Scoped to the clients you
  *    configure via the cached account->client map (build-account-map.mjs).
@@ -152,7 +152,7 @@ export function emailAddr(s) {
 
 // Deterministic noise filter: drop clear system / auto / delivery mail so the
 // model only judges plausible human replies. Returns a reason string if noise,
-// else null. Marketing/spam PITCHES are intentionally NOT dropped here — those
+// else null. Marketing/spam PITCHES are intentionally NOT dropped here: those
 // need judgement (they look human), so they pass through to the model.
 export function noiseReason({ from = '', subject = '', body = '' }) {
   const f = emailAddr(from) + ' ' + String(from).toLowerCase();
